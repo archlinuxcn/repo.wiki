@@ -15,3 +15,5 @@ Application should contain:
 **LAST BUT NOT LEAST**
 
 Please attach your public key in the application mail for SSH login credential.
+
+Once accepted as one of us, you will receive an e-mail contain login information and you will be able to push to this repository.
