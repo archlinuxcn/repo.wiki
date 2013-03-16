@@ -1,4 +1,4 @@
-We use Arch official packaging tool `devtools' to automatically build package.
+We use Arch official packaging tool `devtools' for automatically package build.
 
 1. Login to build server with your identity information, and clone this repo in your home directory.
 2. Change Directory to every PKGBUILD dir and execute `sudo /usr/bin/extra-i686-build` for i686 and `sudo /usr/bin/extra-x86_64-build` for x86_64 package build.
