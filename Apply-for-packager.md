@@ -4,7 +4,7 @@ Please send an application mail to all of the following address: (replace # to @
 
 `felixonmars#archlinuxcn.org` / `lilydjwg#archlinuxcn.org` / `phoenixlzx#archlinuxcn.org`
 
-Application should contain:
+Application should include:
 
 * Who you are, your ID at our community or you used it on Internet
 
@@ -16,4 +16,4 @@ Application should contain:
 
 Please attach your public key in the application mail for SSH login credential.
 
-Once accepted as one of us, you will receive an e-mail contain login information and you will be able to push to this repository.
+Once accepted as one of us, you will receive an e-mail containing login information and you will be able to push to this repository.
