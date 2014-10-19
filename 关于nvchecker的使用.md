@@ -16,7 +16,9 @@
 社区源的配置文件位于源的根目录下，即 nvchecker.ini。[Lilac](https://github.com/archlinuxcn/lilac) 运行时，会使用该配置文件来判断一个软件包是否需要更新。所有配置了 `lilac.py` 脚本的软件包都必须有相应的 nvchecker 配置。然而，nvchecker.ini 同时可以手动使用。
 
 ### 在配置文件中添加/移除软件包
-每次有向社区源中添加新的包时，应当向配置文件中添加记录。详细的说明在文档的[Version Source Files 一节](https://github.com/lilydjwg/nvchecker#version-source-files)。
+每次有向社区源中添加新的包时，应当向配置文件中添加记录。添加的位置在自己的名字注释下，以便归类。**若没有自己的名字，请自行添加**，注意添加格式为 `# Your Name <e-mailaddr@domain> {{{1`，**请务必在最后加上 `{{{1`**，以便 vim 按名字对配置文件折叠。
+
+详细的说明在文档的[Version Source Files 一节](https://github.com/lilydjwg/nvchecker#version-source-files)。
 
 通常来说，AUR 中的软件包使用默认的配置（留空）即可，GitHub 软件包则添加 github 配置（可能需要配置 branch）即可。
 
