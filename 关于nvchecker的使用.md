@@ -22,7 +22,7 @@
 
 **注意：建议参照已有的配置项目格式来添加新的配置项目。**
 
-**注意：现在 nvchecker.ini 严重缺少社区仓库维护的软件包配置条目，希望各位能帮助补全。**
+**注意：现在 社区仓库中的 `nvchecker.ini` 严重缺少社区仓库维护的软件包配置条目，希望各位能帮助补全。**
 
 从社区仓库中移除软件包时，应当**注释掉**配置文件中的相应配置条目（以备日后不时之需）。如果该配置不再有效（如软件迁移、网站页面调整等），应当删除该项。
 
@@ -39,7 +39,7 @@
 在生成了 `old_ver.txt` 和 `new_ver.txt` 文件后，简单地使用 `nvcmp nvchecker.ini` 即可查看所有需要更新的软件。
 
 #### 使用 nvtake 命令
-在对软件包进行更新后，简单地使用 `nvtake nvchecker.ini <software name>` 可以用 `new_ver.txt` 的版本号更新 `old_ver.txt` 。但是由于我（Stephen Zhang/zsrkmyn）已经将 new_ver.txt 和 old_ver.txt 放入了 .gitignore 文件，所以其他维护者更新社区源仓库后，`old_ver.txt` 并不会被更新。所以建议按照上面的方法重新生成 `old_ver.txt`。
+在对软件包进行更新后，简单地使用 `nvtake nvchecker.ini <software name>` 可以用 `new_ver.txt` 的版本号更新 `old_ver.txt` 。在社区源的仓库中，由于我（Stephen Zhang/zsrkmyn）已经将 new_ver.txt 和 old_ver.txt 放入了 .gitignore 文件，所以其他维护者更新社区源仓库后，`old_ver.txt` 并不会被更新。所以建议按照上面的方法重新生成 `old_ver.txt`。
 
 ## 其他
 **强烈建议阅读[原项目文档](https://github.com/lilydjwg/nvchecker/blob/master/README.rst)以获得更好的帮助。**
