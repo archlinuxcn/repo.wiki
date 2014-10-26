@@ -32,7 +32,7 @@
 以下说明适用于自行使用 nvchecker 的场景。可以先检查并设置 nvchecker.ini 中的 `__config__` 节的文件路径。
 
 #### 生成 old_ver.txt
-切换到社区源仓库根目录下，简单地使用 `pacman -Sl archlinxcn | awk '{print $2, $3}' > old_ver.txt` 即可生成 `old_ver.txt`。但请注意，这样生成的版本号可能并不准确（与检测所得有差异）。
+切换到社区源仓库根目录下，简单地使用 `pacman -Sl archlinuxcn | awk '{print $2, $3}' > old_ver.txt` 即可生成 `old_ver.txt`。但请注意，这样生成的版本号可能并不准确（与检测所得有差异）。
 
 #### 使用 nvchecker 命令
 切换到社区源仓库根目录下，简单地使用 `nvchecker nvchecker.ini` 即可检查配置文件中列出的要监视的软件，该命令同时生成 `new_ver.txt`。
