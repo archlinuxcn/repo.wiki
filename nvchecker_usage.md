@@ -5,6 +5,7 @@
 1. Project Home: [https://github.com/lilydjwg/nvchecker](https://github.com/lilydjwg/nvchecker) 
 1. Project Documentation: [https://github.com/lilydjwg/nvchecker/blob/master/README.rst](https://github.com/lilydjwg/nvchecker/blob/master/README.rst)
 1. Installation: It is available as nvchecker-git in [our repo](https://github.com/archlinuxcn/repo/tree/master/nvchecker-git) and the [AUR](https://aur.archlinux.org/packages/nvchecker-git). The following optional dependencies are recommended for access to HTTP and other repo types: python-pycurl, mercurial, git.
+
 ## Abbreviated Instructions
 ### Version Source Files
 In the repo, there is a configuration file, [nvchecker.ini](https://github.com/archlinuxcn/repo/blob/master/nvchecker.ini), listing version sources for repo packages.  When using [Lilac](https://github.com/archlinuxcn/lilac), nvchecker will be fed version-source information from each package's lilac.py to determine whether it needs to be updated. However, nvchecker.ini can be used when running nvchecker manually.
