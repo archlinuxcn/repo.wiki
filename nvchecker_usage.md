@@ -1,6 +1,6 @@
 # nvchecker usage
 ## Introduction
-[nvchecker](https://github.com/lilydjwg/nvchecker) developed by Lily Fairy ([lilydjwg](https://github.com/lilydjwg), Evian), is an easy-to-use tool to check if a new version of software has been released. Package maintainers, I (Stephen Zhang / zsrkmyn) recommend you all use this tool to keep your packages in the repo up to date by finding which of them have new versions available.
+[nvchecker](https://github.com/lilydjwg/nvchecker) developed by Lily Fairy ([lilydjwg](https://github.com/lilydjwg), Evian), is an easy-to-use tool to check if a new version of software has been released. Package Maintainers, I (Stephen Zhang / zsrkmyn) recommend you all use this tool to keep your packages in the repo up to date by finding which of them have new versions available.
 ## About nvchecker
 1. Project Home: [https://github.com/lilydjwg/nvchecker](https://github.com/lilydjwg/nvchecker) 
 1. Project Documentation: [https://github.com/lilydjwg/nvchecker/blob/master/README.rst](https://github.com/lilydjwg/nvchecker/blob/master/README.rst)
