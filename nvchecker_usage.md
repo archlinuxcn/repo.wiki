@@ -25,3 +25,5 @@ If you look at [nvchecker.ini](https://github.com/archlinuxcn/repo/blob/master/n
 1. ***Generate new_ver.txt*** with `nvchecker nvchecker.ini` (again from your local copy of our repo directory).
 
 1. ***Generate a list of packages that have newer versions available*** with `nvcmp nvchecker.ini`. The previously mentioned issue where some version information is not in the same format will be obvious in this listing. For example, nvchecker-git currently shows up in the list of packages that have an update available as `nvchecker-git v0.3.r33.g82c85f0-1 -> 20141103`.
+
+1. ***Update old_ver.txt*** with `nvtake nvchecker.ini <package that you just updated>`. This will copy the version information for that package from `new_ver.txt` into `old_ver.txt`, making it so that it won't be listed again if you repeat the previous step to see what packages are left to be updated. Note that I (Stephen Zhang / zsrkmyn) have added both `old_ver.txt` and `new_ver.txt` to our repo `.gitignore` so that any local changes made by package maintainers won't affect our repo. Both files can be regenerated at anytime by repeating the first 2 steps.
