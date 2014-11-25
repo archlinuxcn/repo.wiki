@@ -1,6 +1,6 @@
 # nvchecker usage
 ## Introduction
-[nvchecker](https://github.com/lilydjwg/nvchecker) developed by Lily Fairy ([lilydjwg](https://github.com/lilydjwg), Evian), is an easy-to-use tool to check if a new version of software has been released. Package Maintainers, I (Stephen Zhang / zsrkmyn) recommend you all use this tool to keep your packages in the repo up to date by finding which of them have new versions available.
+[nvchecker](https://github.com/lilydjwg/nvchecker) developed by [lilydjwg](https://github.com/lilydjwg), is an easy-to-use tool to check if a new version of software has been released. Package Maintainers, I (Stephen Zhang / zsrkmyn) recommend you all use this tool to keep your packages in the repo up to date by finding which of them have new versions available.
 ## About nvchecker
 1. Project Home: [https://github.com/lilydjwg/nvchecker](https://github.com/lilydjwg/nvchecker) 
 1. Project Documentation: [https://github.com/lilydjwg/nvchecker/blob/master/README.rst](https://github.com/lilydjwg/nvchecker/blob/master/README.rst)
@@ -8,7 +8,8 @@
 
 ## Abbreviated Instructions
 ### Version Source Files
-In the repo, there is a configuration file, [nvchecker.ini](https://github.com/archlinuxcn/repo/blob/master/nvchecker.ini), listing version sources for repo packages.  When using [Lilac](https://github.com/archlinuxcn/lilac), nvchecker will be fed version-source information from each package's lilac.py to determine whether it needs to be updated. However, nvchecker.ini can be used when running nvchecker manually.
+In the repo, there is a configuration file, [nvchecker.ini](https://github.com/archlinuxcn/repo/blob/master/nvchecker.ini), listing version sources for repo packages.  When using [Lilac](https://github.com/archlinuxcn/lilac), nvchecker will be fed version-source information from this file for each package that has a `lilac.py` to determine whether it needs to be updated. However, nvchecker.ini can be used when running nvchecker manually. But you may want to only keep your interesting records in `nvchecker.ini` before doing so.
+
 ### Keep the configuration file in sync with the repo
 Each record in the configuration file, [nvchecker.ini](https://github.com/archlinuxcn/repo/blob/master/nvchecker.ini), contains a package name (in square brackets) with information telling nvchecker how to determine the current version of that package, and is listed under the package maintainer's name. So, every time you add a new package to the repo, you should also add a corresponding record to this configuration file, under your name. **If your name is not already in the configuration file, add it**, being careful to use the following format: `# Your Name <e-mailaddr @ domain> {{{1`. **Make sure to add the final** `{{{1`, so that vim will fold configuration records by name. Whether you should remove the configuration record when you remove the package from the repo depends on the complexity of the record.
 
