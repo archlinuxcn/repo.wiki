@@ -17,7 +17,7 @@ Most records in [nvchecker.ini](https://github.com/archlinuxcn/repo/blob/master/
 
 For detailed information about the options you can enter in each record of the configuration file according to repo type, read [Version Source Files](https://github.com/lilydjwg/nvchecker#version-source-files)
 
-### How to check if the packages listed in nvchecker.ini are up to date using nvchecker
+### How to check if the repo packages are up to date
 If you look at [nvchecker.ini](https://github.com/archlinuxcn/repo/blob/master/nvchecker.ini), you'll see that it is configured to find the old version info (listing what version of each package is currently in the repo) in a file named `old_ver.txt`, and to put the new version info into a file named `new_ver.txt` containing the latest versions available for those packages. Both files are expected to be found in the same directory as nvchecker.ini since no path is specified.
 
 1. ***Generate old_ver.txt*** Switch to your repo directory cloned from our github repo (`cd ~/repo`, for example), and simply use `pacman -Sl archlinuxcn | awk '{print $ 2, $ 3}'> old_ver.txt` to generate `old_ver.txt`. Please note that, unfortunately, some version information generated this way will not be in the same format detected by nvchecker. This package, nvchecker-git, is a good example of this issue.  In `old_ver.txt`, it's currently listed as `nvchecker-git v0.3.r33.g82c85f0-1` but in checking for the version on github, nvchecker just detected the date part and put that in `new_ver.txt` as `nvchecker-git 20141103`. There's no obvious way to tell if that's a new version or not.
