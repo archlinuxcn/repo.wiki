@@ -33,7 +33,7 @@ The previous section demonstrates how to check all the packages in the repo, but
 
 I have proposed a solution below that seems to be working for me. Anyone reading this who sees pitfalls/bugs/faster methods, please post the better solution. This works by finding all the packages in which you have done a `git commit`, and then searches for those packages using `pacman -Ss` to get the current version in our repo.
 
-1. ***Generate old_ver.txt so that it only contains packages you worked on*** Copy this command, but before using it, replace `<name>` with a part of your name or email. For example, I would use 'colin'. `git whatchanged --author=<name> | grep "^:" | cut -f2 | cut -f1 -d'/' | uniq | xargs -I% pacman -Ss "^%" | grep "^archlinuxcn/" | cut -f2 -d'/' | cut -f1,2 -d' ' > old_ver.txt`
+1. ***Generate old_ver.txt so that it only contains packages you worked on*** Copy this command, but before using it, **replace `<name>` with a part of your name or email**. For example, I would use 'colin'. `git whatchanged --author=<name> | grep "^:" | cut -f2 | cut -f1 -d'/' | uniq | xargs -I% pacman -Ss "^%" | grep "^archlinuxcn/" | cut -f2 -d'/' | cut -f1,2 -d' ' | sort | uniq > old_ver.txt`
 
 1. ***Generate new_ver.txt*** `nvchecker nvchecker.ini`
 
