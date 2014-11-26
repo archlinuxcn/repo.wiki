@@ -11,7 +11,7 @@
 In the repo, there is a configuration file, [nvchecker.ini](https://github.com/archlinuxcn/repo/blob/master/nvchecker.ini), listing version sources for repo packages.  When using [Lilac](https://github.com/archlinuxcn/lilac), nvchecker will be fed version-source information from this file for each package that has a `lilac.py` to determine whether it needs to be updated. Although maintained for use with Lilac, `nvchecker.ini` can be used when running nvchecker manually as well. You may find it useful, however, to maintain a separate configuration file that only contains version-sorce records for packages you are interested in. Version source files can have any name and are passed to nvchecker on the command line.
 
 ###Keep the configuration file in sync with the repo
-Each record in the configuration file, [nvchecker.ini](https://github.com/archlinuxcn/repo/blob/master/nvchecker.ini), contains a package name (in square brackets) with information telling nvchecker how to determine the current version of that package, and is listed under the package maintainer's name. So, every time you add a new package to the repo, you should also add a corresponding record to this configuration file, under your name. **If your name is not already in the configuration file, add it**, being careful to use the following format: `# Your Name <e-mailaddr @ domain> {{{1`. **Make sure to add the final** `{{{1`, so that vim will fold configuration records by name. Whether you should remove the configuration record when you remove the package from the repo depends on the complexity of the record.
+Each record in the configuration file, [nvchecker.ini](https://github.com/archlinuxcn/repo/blob/master/nvchecker.ini), contains a package name (in square brackets) with information telling nvchecker how to determine the current version of that package, and is listed under the package maintainer's name. So, every time you add a new package to the repo, you should also add a corresponding record to this configuration file, under your name. **If your name is not already in the configuration file, add it**, being careful to use the following format: `# Your Name <email> {{{1`. **Make sure to add the final** `{{{1`, so that vim will fold configuration records by name. Whether you should remove the configuration record when you remove the package from the repo depends on the complexity of the record.
 
 Most records in [nvchecker.ini](https://github.com/archlinuxcn/repo/blob/master/nvchecker.ini) just have "aur =" as the configuration option under the package name because finding the latest version in the AUR is the default (blank) configuration. Such a simple record should be deleted when you remove the package from the repo. In fact, if a package is not listed at all in the version-source configuration file, nvchecker will check the AUR anyway. Other repo types can have complicated configuration information though, like URL, regex, shell command, git location and branch, etc. Rather than deleting complicated records, you should just comment them out for possible future use.
 
@@ -53,12 +53,12 @@ I have proposed a solution below that seems to be working for me. Anyone reading
 ###Automatically generate your personal source version file
 1. `git whatchanged --author=<name> | grep "^:" | cut -f2 | cut -f1 -d'/' | uniq | xargs -I% printf "[%]\naur=\n\n" > ~/my.ini` **making sure to replace `<name>` with a part of your name or email**.
 
-1. Copy and paste the following into the top of `~/my.ini`, replacing the general info with your own:
+1. Copy and paste the following into the top of `~/my.ini`, replacing the general info with your own (like, Colin Keenan <colinnkeenan@gmail.com>):
 
         [__config__]
         oldver = old_ver.txt
         newver = new_ver.txt
         
-        # Your Name <e-mailaddr @ domain> {{{1
+        # Your Name <email> {{{1
 
 1. Now you can use this file with `nvchecker` or copy the information into `nvchecker.ini` to keep it updated. 
