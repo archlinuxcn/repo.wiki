@@ -61,4 +61,9 @@ I have proposed a solution below that seems to be working for me. Anyone reading
         
         # Your Name <email> {{{1
 
+1. Copy and paste the following at the end of `~/my.ini`
+
+	# unused & vim modeline {{{1
+	# vim: se fdm=marker:
+
 1. Now you can use this file with `nvchecker` or copy the information into `nvchecker.ini` to keep it updated. 
