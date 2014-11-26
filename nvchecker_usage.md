@@ -41,4 +41,4 @@ I have proposed a solution below that seems to be working for me. Anyone reading
 
 1. ***Update old_ver.txt*** with `nvtake nvchecker.ini <package that you just updated>` if the first step is too slow to repeat after finishing each update.
 
-You might be surprised that the steps are exactly the same after the first one. You don't need to create your own configuration file. Using `nvchecker.ini` will work because it is configured to only look at the packages in `old_ver.txt`. Of course, it is important you [Keep the configuration file in sync with the repo](#keep-the-configuration-file-in-sync-with-the-repo).
+You might be surprised that, after the first step, the rest are the same as for checking the whole repo. You don't need to create your own configuration file because using `nvchecker.ini` will work since it is configured to only look at the packages in `old_ver.txt`. Of course, it is important you [Keep the configuration file in sync with the repo](#keep-the-configuration-file-in-sync-with-the-repo).
