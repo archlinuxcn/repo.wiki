@@ -29,16 +29,20 @@ If you look at [nvchecker.ini](https://github.com/archlinuxcn/repo/blob/master/n
 1. ***Update old_ver.txt*** with `nvtake nvchecker.ini <package that you just updated>`. This will copy the version information for that package from `new_ver.txt` into `old_ver.txt`, making it so that it won't be listed again if you repeat the previous step to see what packages are left to be updated. Note that I (Stephen Zhang / zsrkmyn) have added both `old_ver.txt` and `new_ver.txt` to our repo `.gitignore` so that those files won't be added to our repo. To avoid mistakes, it is recommended to just repeat the first step to regenerate `old_ver.txt` after updating a package instead of using `nvtake...`.
 
 ### How to check if the packages you are interested in are up to date
-The previous section demonstrates how to check all the packages in the repo, but how can you check only those packages that interest you (like, just the ones you built)? Of course, you could manually enter all your packages along with the current version into `old_ver.txt`, but if you've got a lot of packages, how can you automatically generate `old_ver.txt` so that it only includes your packages? This seems to be the question posed in the [original wiki page](https://github.com/archlinuxcn/repo/wiki/%E5%85%B3%E4%BA%8Envchecker%E7%9A%84%E4%BD%BF%E7%94%A8) I ([Colin Keenan](https://github.com/colinkeenan)) have translated above from Chinese (with the help of Google Translate because I don't read or speak Chinese), but it is in a "To Do" section. There are many answers, but most would require that each package maintainer setup some files for that purpose.
+The previous section demonstrates how to check all the packages in the repo, but how can you check only those packages that interest you (like, just the ones you built)? Of course, you could manually enter all your packages along with the current version into `old_ver.txt`, but if you've got a lot of packages, how can you automatically generate `old_ver.txt` so that it only includes your packages? This seems to be the question posed in the [original wiki page](https://github.com/archlinuxcn/repo/wiki/%E5%85%B3%E4%BA%8Envchecker%E7%9A%84%E4%BD%BF%E7%94%A8) I ([Colin Keenan](https://github.com/colinkeenan)) have translated above from Chinese (with the help of Google Translate because I don't read or speak Chinese), but it is in a "To Do" section. There are many answers, but most would require that each package maintainer setup some files for that purpose beyond a configuration source-version file.
 
 I have proposed a solution below that seems to be working for me. Anyone reading this who sees pitfalls/bugs/faster methods, please post the better solution. This works by finding all the packages in which you have done a `git commit`, and then searches for those packages using `pacman -Ss` to get the current version in our repo.
 
+1. Make sure you have [kept the configuration file in sync with the repo](#keep-the-configuration-file-in-sync-with-the-repo)
+
+1. ***Make your own source-version configuration file*** Just `cp nvchecker.ini my.ini` and edit `my.ini` removing everybody else's packages.
+
 1. ***Generate old_ver.txt so that it only contains packages you worked on*** Copy this command, but before using it, **replace `<name>` with a part of your name or email**. For example, I would use 'colin'. `git whatchanged --author=<name> | grep "^:" | cut -f2 | cut -f1 -d'/' | uniq | xargs -I% pacman -Ss "^%" | grep "^archlinuxcn/" | cut -f2 -d'/' | cut -f1,2 -d' ' | sort | uniq > old_ver.txt`
 
-1. ***Generate new_ver.txt*** `nvchecker nvchecker.ini`
+1. ***Generate new_ver.txt*** `nvchecker my.ini`
 
-1. ***Generate a list of packages that have newer versions available*** with `nvcmp nvchecker.ini`.
+1. ***Generate a list of packages that have newer versions available*** with `nvcmp my.ini`.
 
-1. ***Update old_ver.txt*** with `nvtake nvchecker.ini <package that you just updated>` if the first step is too slow to repeat after finishing each update.
+1. ***Update old_ver.txt*** with `nvtake my.ini <package that you just updated>` if the first step is too slow to repeat after finishing each update.
 
-You might be surprised that, after the first step, the rest are the same as for checking the whole repo. You don't need to create your own configuration file because using `nvchecker.ini` will work since it is configured to only look at the packages in `old_ver.txt`. Of course, it is important you [Keep the configuration file in sync with the repo](#keep-the-configuration-file-in-sync-with-the-repo).
+1. ***Cleanup*** Either `rm my.ini` or back it up somewhere using `mv`.
