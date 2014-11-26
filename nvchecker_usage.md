@@ -33,11 +33,16 @@ The previous section demonstrates how to check all the packages in the repo, but
 
 I have proposed a solution below that seems to be working for me. Anyone reading this who sees pitfalls/bugs/faster methods, please post the better solution. This works by finding all the packages in which you have done a `git commit`, and then searches for those packages using `pacman -Ss` to get the current version in our repo.
 
-1. Make sure you have [kept the configuration file in sync with the repo](#keep-the-configuration-file-in-sync-with-the-repo)
+1. `cd ~/repo`
 
-1. ***Make your own source-version configuration file*** Just `cp nvchecker.ini my.ini` and edit `my.ini` removing everybody else's packages.
+1. Make sure you have [kept the configuration file in sync with the repo](#keep-the-configuration-file-in-sync-with-the-repo). If you've got too much to add by hand, [automatically generate your personal source version file](#automatically-generate-your-personal-source-version-file)
 
-1. ***Generate old_ver.txt so that it only contains packages you worked on*** Copy this command, but before using it, **replace `<name>` with a part of your name or email**. For example, I would use 'colin'. `git whatchanged --author=<name> | grep "^:" | cut -f2 | cut -f1 -d'/' | uniq | xargs -I% pacman -Ss "^%" | grep "^archlinuxcn/" | cut -f2 -d'/' | cut -f1,2 -d' ' | sort | uniq > old_ver.txt`
+1. ***Make your own source-version configuration file*** Just `cp nvchecker.ini ~/my.ini` and edit `~/my.ini` removing everybody else's packages. Or, [automatically generate your personal source version file](#automatically-generate-your-personal-source-version-file).
+
+
+1. ***Generate old_ver.txt so that it only contains packages you worked on*** `git whatchanged --author=<name> | grep "^:" | cut -f2 | cut -f1 -d'/' | uniq | xargs -I% pacman -Ss "^%" | grep "^archlinuxcn/" | cut -f2 -d'/' | cut -f1,2 -d' ' | sort | uniq > ~/old_ver.txt` **Don't forget to replace `<name>` with a part of your name or email**. For example, I would use 'colin'. 
+
+1. `cd ~`
 
 1. ***Generate new_ver.txt*** `nvchecker my.ini`
 
@@ -45,4 +50,15 @@ I have proposed a solution below that seems to be working for me. Anyone reading
 
 1. ***Update old_ver.txt*** with `nvtake my.ini <package that you just updated>` if the first step is too slow to repeat after finishing each update.
 
-1. ***Cleanup*** Either `rm my.ini` or back it up somewhere using `mv`.
+###Automatically generate your personal source version file
+1. `git whatchanged --author=<name> | grep "^:" | cut -f2 | cut -f1 -d'/' | uniq | xargs -I% printf "[%]\naur=\n\n" > ~/my.ini` *making sure to replace `<name>` with a part of your name or email*.
+
+1. Copy and paste the following into the top of `~/my.ini`, replacing the general info with your own:
+
+    [__config__]
+    oldver = old_ver.txt
+    newver = new_ver.txt
+    
+    # Your Name <e-mailaddr @ domain> {{{1
+
+1. Now you can use this file with `nvchecker` or copy the information into `nvchecker.ini` to keep it updated. 
