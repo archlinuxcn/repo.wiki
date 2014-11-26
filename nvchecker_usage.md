@@ -53,7 +53,7 @@ I have proposed a solution below that seems to be working for me. Anyone reading
 ###Automatically generate your personal source version file
 1. `git whatchanged --author=<name> | grep "^:" | cut -f2 | cut -f1 -d'/' | uniq | xargs -I% printf "[%]\naur=\n\n" > ~/my.ini` **making sure to replace `<name>` with a part of your name or email**.
 
-1. Copy and paste the following into the top of `~/my.ini`, replacing the general info with your own (like, Colin Keenan <colinnkeenan@gmail.com>):
+1. Copy and paste the following into the top of `~/my.ini`, replacing the general info with your own (like, `Colin Keenan <colinnkeenan@gmail.com>`):
 
         [__config__]
         oldver = old_ver.txt
