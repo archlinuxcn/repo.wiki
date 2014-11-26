@@ -51,7 +51,7 @@ I have proposed a solution below that seems to be working for me. Anyone reading
 1. ***Update old_ver.txt*** with `nvtake my.ini <package that you just updated>` if the first step is too slow to repeat after finishing each update.
 
 ###Automatically generate your personal source version file
-1. `git whatchanged --author=<name> | grep "^:" | cut -f2 | cut -f1 -d'/' | uniq | xargs -I% printf "[%]\naur=\n\n" > ~/my.ini` **making sure to replace `<name>` with a part of your name or email**.
+1. `git whatchanged --author=<name> | grep "^:" | cut -f2 | cut -f1 -d'/' | sort | uniq | xargs -I% printf "[%]\naur=\n\n" > ~/my.ini` **making sure to replace `<name>` with a part of your name or email**.
 
 1. Copy and paste the following into the top of `~/my.ini`, replacing the general info with your own (like, `Colin Keenan <colinnkeenan@gmail.com>`):
 
@@ -59,6 +59,7 @@ I have proposed a solution below that seems to be working for me. Anyone reading
         oldver = old_ver.txt
         newver = new_ver.txt
         
+
         # Your Name <email> {{{1
 
 1. Copy and paste the following at the end of `~/my.ini`
