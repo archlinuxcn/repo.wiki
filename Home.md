@@ -14,4 +14,7 @@
 忘了些啥就去看看[[打包]]，[[用 nvchecker 检查新版本]]咯~
 
 # For English user
-For English user: You can [[apply to become a packager]] and [[use nvchecker to check new version]].
+
+For users: Arch Linux CN Community Repository is maintained by the Chinese Arch Linux community, all signed. Be aware that i686 packages are not fully maintained and tested, View [README.md](https://github.com/archlinuxcn/repo/blob/master/README.md) to get informations about how to use it. Create an issue if you find some problems.
+
+For maintainers: You can [[apply to become a packager]] and [[use nvchecker to check new version]].
