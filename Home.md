@@ -1,3 +1,17 @@
-For English user: You can [[apply to become a packager]] and [[use nvchecker to check new version]].
+# 中文说明
 
-致中文用户：您可以[[申请当维护者]]，并如此[[打包]]，[[用 nvchecker 检查新版本]]。
+欢迎来到 Arch Linux 中文社区仓库 ！本仓库由 Arch Linux 中文社区驱动，包含中文用户常用软件、工具、字体/美化包等。
+
+## 用户
+使用方法请参阅 [中文社区网站的详细信息](https://www.archlinuxcn.org/archlinux-cn-repo-and-mirror/)，也请参阅[社区仓库镜像列表](https://github.com/archlinuxcn/mirrorlist-repo)。
+
+遇到了麻烦？可以尝试在[社区交流群](https://www.archlinuxcn.org/archlinuxcn-group-mailling-list/)提问或者提交 issue，别忘了[提问的智慧](https://github.com/ryanhanwu/How-To-Ask-Questions-The-Smart-Way/blob/master/README-zh_CN.md) 哦~
+
+## 有兴趣来帮忙？
+参阅[[申请当维护者]]了解申请成为维护者的条件和方法。
+
+## 现任维护者？
+忘了些啥就去看看[[打包]]，[[用 nvchecker 检查新版本]]咯~
+
+# For English user
+For English user: You can [[apply to become a packager]] and [[use nvchecker to check new version]].
