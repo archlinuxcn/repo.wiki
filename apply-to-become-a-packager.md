@@ -1,3 +1,5 @@
+NOTICE: For Chinese developer, please read the Chinese version, this document may not be up to date with Chinese one
+
 If you would like to join us as a packager, please read the directions in this page.
 
 Here are some basic requirements for every packagers. You should have:
