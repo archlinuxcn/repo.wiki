@@ -2,6 +2,8 @@
 
 欢迎来到 Arch Linux 中文社区仓库 ！本仓库由 Arch Linux 中文社区驱动，包含中文用户常用软件、工具、字体/美化包等。
 
+打包状态请见: https://build.archlinuxcn.org/packages/#/
+
 ## 用户
 使用方法请参阅 [中文社区网站的详细信息](https://www.archlinuxcn.org/archlinux-cn-repo-and-mirror/)，也请参阅[社区仓库镜像列表](https://github.com/archlinuxcn/mirrorlist-repo)。
 
@@ -16,5 +18,7 @@
 # For English user
 
 For users: Arch Linux CN Community Repository is maintained by the Chinese Arch Linux community, all signed. Be aware that i686 packages are not fully maintained and tested, View [README.md](https://github.com/archlinuxcn/repo/blob/master/README.md) to get informations about how to use it. Create an issue if you find some problems.
+
+Building status: https://build.archlinuxcn.org/packages/#/
 
 For maintainers: You can [[apply to become a packager]] and [[use nvchecker to check new version]].
