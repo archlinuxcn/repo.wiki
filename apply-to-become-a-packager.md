@@ -20,3 +20,11 @@ The formatting of the application
 **Note**
 
 Please attach your SSH public key in the application, if the application pass, you will get the log info about community repo server and compilation server, you need the relevant private key to log the server. Before you upload some packages, make sure that the relevant PKGBUILD is uploaded to the repo already. Take a look at the naming format in the repo: You should create a relevant source directory for every package, and contains PKGBUILD and other files to built it.
+
+## Using Lilac Automatic Update Package
+`lilac.yaml` wiki:
+Https://archlinuxcn.github.io/lilac/
+
+### Delete the package file in the lilac home
+
+`build.archlinuxcn.org`'s execute `sudo cleanup-package-files <pkgname>` to list the files to be deleted, and confirm delete them by adding the `--real` parameter.
