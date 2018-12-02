@@ -21,6 +21,8 @@ The formatting of the application
 
 Please attach your SSH public key in the application, if the application pass, you will get the log info about community repo server and compilation server, you need the relevant private key to log the server. Before you upload some packages, make sure that the relevant PKGBUILD is uploaded to the repo already. Take a look at the naming format in the repo: You should create a relevant source directory for every package, and contains PKGBUILD and other files to built it.
 
+**Please DO NOT use mailboxes from Microsoft.** For unknown reasons, Microsoft mailboxes reject notification mails from our servers. To receive notifications, please DO NOT use mailboxes with Microsoft domains like hotmail.com or live.cn in git commits and lilac.py.
+
 ## Using Lilac Automatic Update Package
 `lilac.yaml` wiki:
 Https://archlinuxcn.github.io/lilac/
