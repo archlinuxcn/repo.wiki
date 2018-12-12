@@ -9,8 +9,8 @@
 因打包失败的主要原因为 maintainer 的配置有误, 而重新打包浪费编译机资源且大多是无用功, 因而 lilac 目前在包没有更新的时候, 即使该包上次打包失败了, 也不会进行 repackage, 这时候需要 maintainer 对包进行更新, 如 bump pkgrel, 修改 lilac.py 等操作后进行提交, lilac 就会在下一次打包作业运行时进行打包.
 
 ### Q: 我想要在打包前对上游的(比如AUR) PKGBUILD 的内容进行修改,我应该如何编写 lilac.py?
-你需要编写 pre_build 函数, 在 pre_build 里对 PKGBUILD 进行修改, 可以通过 sed 或者推荐使用 lilac 内置的 edit_file 功能.
-具体例子可以在 repo 内通过 `git grep edit_file` 来查看,通过使用 lines 对 PKGBUILD 按行读入, 后通过 print 函数写入 PKGBUILD, 详见 archlinuxcn/repo 内.
+你需要编写 `pre_build` 函数, 在 `pre_build` 里对 PKGBUILD 进行修改, 可以通过 `sed` 或者推荐使用 lilac 内置的 `edit_file` 功能.
+具体例子可以在 repo 内通过 `git grep edit_file` 来查看,通过使用 `lines` 对 PKGBUILD 按行读入, 后通过 `print` 函数写入 PKGBUILD, 详见 archlinuxcn/repo 内.
 
 ### Q: 我想要在本地机运行 lilac 可以么？
 不建议在本机上运行全量的 lilac, 可以在本机运行 lilac 对单个包进行调试,配置 lilac 的方式见 [archlinuxcn/lilac](https://github.com/archlinuxcn/lilac/blob/master/usage.rst). 以下是一些注意事项:
