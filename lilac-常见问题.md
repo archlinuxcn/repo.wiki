@@ -17,5 +17,7 @@
 * `single_main` 不会读取配置的 `build_prefix`, `single_main` 默认的第一个参数是 `makepkg`, 如果想要使用其他如 `extra-x86_64-build` 则需要传递 `build_prefix` 参数给 `single_main`.
 * `single_main` 不会做 dependency resolution, 因而如果要测试的包在 lilac.py / lilac.yaml 里指定了 dependency 的话是无法构建的.
 
+### Q: 本地 devtools 打包成功而 lilac 打包出错，打包日志显示 source 中文件校验不一致，如何让 lilac 删除缓存的 source 文件？
+以打包者账户 `ssh` 到 build.archlinuxcn.org 上，可以 `sudo cleanup-package-files <pkgbase>` 方式确认 lilac 历史打包过程中缓存着的文件，确认后可以 `sudo cleanup-package-files --real <pkgbase>` 方式删除那些文件.
  
 
