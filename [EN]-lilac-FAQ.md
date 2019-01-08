@@ -19,5 +19,8 @@ It's not recommended to run the full lilac build on your local machine. However,
 * `single_main` accepts the first argument as `build_prefix` which default sets to `makepkg`. If you want to use other build prefixes such as `extra-x86_64-build`. You need to explicitly pass the argument to `single_main`
 * `single_main` won't perform any dependency resolution, thus if dependency are declared in lilac.py / lilac.yaml, your package will fail the local build.
 
+
+### Q: lilac send me a build log saying building was fail due to source file checksum mismatch. Both source files and checksums are updated and it might be due to lilac is caching the old file. How can I delete the cached files?
+Please `ssh build.archlinuxcn.org` and run command `sudo cleanup-package-files <pkgbase>` to check the list of cached source files by lilac. After the confirmation you can remove those cached files by `sudo cleanup-package-files --real <pkgbase>` command.
  
 
