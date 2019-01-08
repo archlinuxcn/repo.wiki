@@ -2,7 +2,7 @@
 
 ### Time based jobs
 
-You can setup time-based jobs on the build server using `crontab`. Please refer to https://wiki.archlinux.org/index.php/Cron#Basic_commands
+We have dcron running on the build server. You can setup time-based jobs on the build server using `crontab` command. Please refer to https://wiki.archlinux.org/index.php/Cron#Basic_commands
 
 ### Mail forwarding
 
@@ -11,5 +11,5 @@ You can create a plaintext `~/.forward` file containing your personal mail addre
 ### public_html Public HTTP service
 
 You can create a folder `~/public_html` to publish files through HTTP temporarily.
-Please give `nginx` user (or all users) the read and execute permissions to `~/public_html` folder, also execute permission to `~/` folder.
+Please give `http` user (or all users) the read and execute permissions to `~/public_html` folder, also execute permission to `~/` folder.
 After creating the folder and setting the permissions, you can publish contents from a URL in this form: `https://build.archlinuxcn.org/~USERNAME/`
