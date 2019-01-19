@@ -20,4 +20,21 @@
 ### Q: 本地 devtools 打包成功而 lilac 打包出错，打包日志显示 source 中文件校验不一致，如何让 lilac 删除缓存的 source 文件？
 以打包者账户 `ssh` 到 build.archlinuxcn.org 上，可以 `sudo cleanup-package-files <pkgbase>` 方式确认 lilac 历史打包过程中缓存着的文件，确认后可以 `sudo cleanup-package-files --real <pkgbase>` 方式删除那些文件.
  
+### Q: 我的包在某个官方包大版本升级时需要重新构建，要怎么做呢？
+很多包需要在 Python、Ruby、boost-libs、icu 等官方包升级之后重新构建。这时可以在 lilac.yaml 的 `update_on` 字段里添加项目，如：
 
+```yaml
+- archpkg: python
+  from_pattern: '^(\d+\.\d+)\..*'
+  to_pattern: '\1'
+```
+
+考虑到很多包都会有类似的需求，此字段支持别名。比如上述配置可以使用名为 `python` 的别名：
+
+```yaml
+- alias: python
+```
+
+当前已定义的别名可以看 [lilac2/aliases.yaml](https://github.com/archlinuxcn/lilac/blob/master/lilac2/aliases.yaml)。
+
+注意：别名是 lilac.yaml 在加载时被解释的。nvchecker 并不支持，在 lilac.py 中也读取不到。
