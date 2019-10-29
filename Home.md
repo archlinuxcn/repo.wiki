@@ -9,16 +9,16 @@
 
 遇到了麻烦？可以尝试在[社区交流群](https://www.archlinuxcn.org/archlinuxcn-group-mailling-list/)提问或者提交 issue，别忘了[提问的智慧](https://github.com/ryanhanwu/How-To-Ask-Questions-The-Smart-Way/blob/master/README-zh_CN.md) 哦~
 
-## 有兴趣来帮忙？
-参阅[[申请当维护者]]了解申请成为维护者的条件和方法。
-
-## 现任维护者？
-忘了些啥就去看看[[打包]]，[[用 nvchecker 检查新版本]]咯~
+## 有兴趣来帮忙？或者是现任维护者？
+请查看另外的[社区 wiki](https://wiki.archlinuxcn.org/wiki/)
 
 # For English user
 
-For users: Arch Linux CN Community Repository is maintained by the Chinese Arch Linux community, all signed. Be aware that i686 packages are not fully maintained and tested, View [README.md](https://github.com/archlinuxcn/repo/blob/master/README.md) to get informations about how to use it. Create an issue if you find some problems.
+## Users
+
+Arch Linux CN Community Repository is maintained by the Chinese Arch Linux community, all signed. Be aware that i686 packages are not fully maintained and tested, View [README.md](https://github.com/archlinuxcn/repo/blob/master/README.md) to get information about how to use it. Create an issue if you find some problems.
 
 Building status: https://build.archlinuxcn.org/packages/#/
 
-For maintainers: You can [[apply to become a packager]] and [[use nvchecker to check new version]].
+## Maintainers, or to apply to be one
+Updated info is at the [community wiki](https://wiki.archlinuxcn.org/wiki/). However, it is in Chinese language only. You can check the old pages here: [[apply to become a packager]] and [[use nvchecker to check new version]].
