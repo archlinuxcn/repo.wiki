@@ -6,7 +6,10 @@
 * `log/<TIMESTAMP>`: 每一次 lilac 运行的详细打包日志,有详细的错误信息, dependency resolve 结果等. 文件名由时间戳表示 如: 2018-11-10T09:13:01 表示 UTC+8 2018-11-10 09:13:01 执行的打包任务的日志信息
 
 ### Q: 我的包打包失败了,lilac 为什么没有自动重新打包?
-因打包失败的主要原因为 maintainer 的配置有误, 而重新打包浪费编译机资源且大多是无用功, 因而 lilac 目前在包没有更新的时候, 即使该包上次打包失败了, 也不会进行 repackage, 这时候需要 maintainer 对包进行更新, 如 bump pkgrel, 修改 lilac.py 等操作后进行提交, lilac 就会在下一次打包作业运行时进行打包.
+因打包失败的主要原因为 maintainer 的配置有误, 而重新打包浪费编译机资源且大多是无用功, 因而 lilac 目前在包没有更新的时候, 即使该包上次打包失败了, 也不会进行 repackage, 这时候需要 maintainer 对包进行更新, 如編輯 PKGBUILD, 修改 lilac.py 等操作后进行提交, lilac 就会在下一次打包作业运行时进行打包。如果觉得不需要修改任何东西，比如打包错误表明是由于临时性网络故障，可以参考下面的方式手动触发 lilac 打包。
+
+### Q: 如何手动触发 lilac 打包？
+可以在 lilac.yaml 的 update_on 字段增加一节 manual 的更新条件，并修改 manual 条件的参数。更新条件可以并列多条，manual 条件可列在其余更新条件之下。
 
 ### Q: 我想要在打包前对上游的(比如AUR) PKGBUILD 的内容进行修改,我应该如何编写 lilac.py?
 你需要编写 `pre_build` 函数, 在 `pre_build` 里对 PKGBUILD 进行修改, 可以通过 `sed` 或者推荐使用 lilac 内置的 `edit_file` 功能.
