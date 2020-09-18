@@ -1,8 +1,8 @@
 # 中文说明
 
-欢迎来到 Arch Linux 中文社区仓库 ！本仓库由 Arch Linux 中文社区驱动，包含中文用户常用软件、工具、字体/美化包等。
+欢迎来到 Arch Linux 中文社区仓库！本仓库由 Arch Linux 中文社区驱动，包含中文用户常用软件、工具、字体／美化包等。
 
-请查看另外的[社区 wiki](https://wiki.archlinuxcn.org/wiki/)了解更多信息。
+请查看另外的 [社区 Wiki](https://wiki.archlinuxcn.org/wiki/) 了解更多信息。
 
 # For English user
 
