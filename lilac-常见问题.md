@@ -5,7 +5,7 @@
 * `build.log`: 全量的打包结果日志, 信息为某一个包打包是否成功, 时间戳,以及打包用时.
 * `log/<TIMESTAMP>`: 每一次 lilac 运行的详细打包日志,有详细的错误信息, dependency resolve 结果等. 文件名由时间戳表示 如: 2018-11-10T09:13:01 表示 UTC+8 2018-11-10 09:13:01 执行的打包任务的日志信息
 
-另外，你可以通过[Archlinuxcn Packages Dashboard](https://build.archlinuxcn.org/~imlonghao)查看最近的打包状态和打包日志。
+另外，你可以通过 [Archlinuxcn Packages Dashboard](https://build.archlinuxcn.org/~imlonghao/) 查看最近的打包状态和打包日志。
 ### Q: 我的包打包失败了,lilac 为什么没有自动重新打包?
 因打包失败的主要原因为 maintainer 的配置有误, 而重新打包浪费编译机资源且大多是无用功, 因而 lilac 目前在包没有更新的时候, 即使该包上次打包失败了, 也不会进行 repackage, 这时候需要 maintainer 对包进行更新, 如編輯 PKGBUILD, 修改 lilac.py 等操作后进行提交, lilac 就会在下一次打包作业运行时进行打包。如果觉得不需要修改任何东西，比如打包错误表明是由于临时性网络故障，可以参考下面的方式手动触发 lilac 打包。
 
