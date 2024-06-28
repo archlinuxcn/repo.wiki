@@ -11,7 +11,11 @@ lilac log is stored at `/home/lilydjwg/.lilac/` on the archlinuxcn build machine
 Many packages fail to be built because of inconsistent PKGBUILD/lilac configuration. If maintainer doesn't manually fix the configuration error, repackaging these packages is not only useless, but also a waste of resource of build machine. Therefore lilac won't rebuild a failed package until a new commit of the package is pushed to repo. For maintainers, you need to manually update the package (e.g modify PKGBUILD, lilac.py or lilac.yaml) to trigger a rebuild. Then your package will be built in the next lilac job cycle. If there is nothing to modify (e.g building is failing due to temporary network failure), you can trigger lilac to rebuild using the following way.
 
 ### Q: How to manually trigger lilac to rebuild my package
-You can add a `manual: ` field under the `update_on: ` update conditions in `lilac.yaml`, or change the parameter value of an existing `manual: ` field. There can be multiple update conditions defined under `update_on: `, and you can list `manual: ` under all other update conditions.
+
+There are two ways:
+
+* You can add a `manual: ` field under the `update_on: ` update conditions in `lilac.yaml`, or change the parameter value of an existing `manual: ` field. There can be multiple update conditions defined under `update_on: `, and you can list `manual: ` under all other update conditions.
+* If you want to trigger lilac outside scheduled time, you can login https://build.archlinuxcn.org/triggerabuild/ via the GitHub account and add package names to the queue.
 
 ### Q: How can I make changes to PKGBUILD from the upstream(e.g AUR) before the package phase?
 You need to use a customized `pre-build` function, You can modify PKGBUID in the `pre_build` with `sed` or lilac built-in `edit_file` function as recommended by archlinuxcn community.
