@@ -2,7 +2,7 @@
 
 欢迎来到 Arch Linux 中文社区仓库！本仓库由 Arch Linux 中文社区驱动，包含中文用户常用软件、工具、字体／美化包等。
 
-请查看另外的 [社区 Wiki](https://wiki.archlinuxcn.org/wiki/) 了解更多信息。
+注意！本 GitHub Wiki 的内容已停止更新，请查看另外的 [维护者 Wiki](https://wiki.archlinuxcn.org/maint/) 了解更多信息。
 
 # For English user
 
@@ -13,4 +13,4 @@ Arch Linux CN Community Repository is maintained by the Chinese Arch Linux commu
 Building status: https://build.archlinuxcn.org/packages/#/
 
 ## Maintainers, or to apply to be one
-Updated info is at the [community wiki](https://wiki.archlinuxcn.org/wiki/). However, it is in Chinese language only. You can check the old pages here: [[apply to become a packager]] and [[use nvchecker to check new version]].
+Updated info is at the [maintainer's wiki](https://wiki.archlinuxcn.org/maint/). However, it is in Chinese language only. You can check the old pages here: [[apply to become a packager]] and [[use nvchecker to check new version]].
